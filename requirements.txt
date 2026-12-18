@@ -1,0 +1,24 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-openai>=1.0
+langchain-chroma>=1.0
+chromadb>=1.0
+langgraph>=1.0
+tree-sitter>=0.25
+tree-sitter-python
+tree-sitter-javascript
+tree-sitter-typescript
+pathspec
+pydantic>=2
+python-dotenv
+pytest
+
+# Optional providers (install only the ones you use):
+# langchain-anthropic
+# langchain-google-genai
+# langchain-ollama
+
+# Added in later milestones:
+# rank-bm25          (M2, keyword search)
+# docker             (M4, sandbox)
+# PyGithub           (M5, GitHub integration)

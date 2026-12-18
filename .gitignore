@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+
+# Cloned repos and vector DB live here; keep the folder, ignore the contents
+data/*
+!data/.gitkeep
