@@ -17,3 +17,10 @@ EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "openai").strip().lower()
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "").strip()   # empty = provider's default
 
 MAX_FILE_BYTES = int(os.getenv("MAX_FILE_BYTES", "200000"))
+
+# Chat model that answers questions (openai | anthropic | google | ollama | fake)
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()
+LLM_MODEL = os.getenv("LLM_MODEL", "").strip()   # empty = provider's default
+
+# How many chunks to retrieve for each question
+TOP_K = int(os.getenv("TOP_K", "8"))
