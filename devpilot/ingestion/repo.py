@@ -23,6 +23,7 @@ class RepoInfo:
     path: Path         # absolute path to the working copy
     commit_sha: str    # HEAD commit, or "local" if the folder is not a git repo
     source: str        # where it came from (URL or path)
+    dirty: bool = False  # True if the working folder has uncommitted changes
 
 
 def _git(args: list[str], cwd: Optional[Path] = None, timeout: int = 600) -> str:
@@ -46,6 +47,14 @@ def _head_sha(path: Path) -> str:
         return "local"  # not a git repo, or no commits yet
 
 
+def _is_dirty(path: Path) -> bool:
+    """True if there are uncommitted or untracked changes (ignored files don't count)."""
+    try:
+        return bool(_git(["status", "--porcelain"], cwd=path, timeout=60))
+    except RepoError:
+        return False  # not a git repo; "local" SHA already tells the caller it can't verify
+
+
 def parse_github(source: str) -> Optional[tuple[str, str]]:
     """'https://github.com/o/r(.git)' or 'o/r' -> ('o', 'r'). Anything else -> None."""
     source = source.strip()
@@ -64,7 +73,7 @@ def clone_or_open(source: str, data_dir: str | Path = "data") -> RepoInfo:
     local = Path(source).expanduser()
     if local.is_dir():
         path = local.resolve()
-        return RepoInfo(path.name, path, _head_sha(path), str(path))
+        return RepoInfo(path.name, path, _head_sha(path), str(path), dirty=_is_dirty(path))
 
     parsed = parse_github(source)
     if parsed is None:
