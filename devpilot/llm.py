@@ -20,7 +20,8 @@ def resolve(provider: Optional[str] = None, model: Optional[str] = None) -> tupl
     provider = (provider or config.LLM_PROVIDER).strip().lower()
     if provider not in DEFAULT_MODELS:
         raise ValueError(f"Unknown LLM_PROVIDER {provider!r}. Use one of: {sorted(DEFAULT_MODELS)}")
-    model = model or config.LLM_MODEL or DEFAULT_MODELS[provider]
+    env_model = config.LLM_MODEL if provider == config.LLM_PROVIDER else ""
+    model = model or env_model or DEFAULT_MODELS[provider]
     return provider, model
 
 

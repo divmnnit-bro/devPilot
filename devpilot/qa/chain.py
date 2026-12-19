@@ -8,7 +8,8 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from .. import config
 from ..ingestion.models import CodeChunk
-from ..store.vectorstore import CodeStore, SearchHit
+from ..retrieval.vector_search import Retriever
+from ..store.vectorstore import SearchHit
 from .prompts import SYSTEM_PROMPT, build_user_message
 
 # `path/to/file.py:12-34` or `file.py:12` (the path must contain a dot-extension)
@@ -52,14 +53,14 @@ def check_citations(text: str, chunks: list[CodeChunk]) -> tuple[list[str], list
 
 def answer_question(
     question: str,
-    store: CodeStore,
+    retriever: Retriever,
     llm: BaseChatModel,
     repo: str,
     commit_sha: str,
     k: int = config.TOP_K,
 ) -> Answer:
-    """Retrieve the most relevant chunks, ask the model, then check its citations."""
-    hits = store.search(question, k=k)
+    """Retrieve the most relevant chunks (with any retriever), ask the model, then check its citations."""
+    hits = retriever.search(question, k=k)
     if not hits:
         return Answer("I couldn't find any indexed code to answer that.", [], repo, commit_sha)
 

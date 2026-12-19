@@ -13,6 +13,7 @@ from devpilot.store.embeddings import HashingEmbeddings
 from devpilot.store.manifest import (
     load_manifest, new_manifest, repo_key, save_manifest, staleness_reason,
 )
+from devpilot.store import vectorstore
 from devpilot.store.vectorstore import CodeStore
 
 needs_git = pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
@@ -35,6 +36,17 @@ CHUNKS = [
     make_chunk("math/ops.py", "add_numbers", "def add_numbers(a, b):\n    return a + b"),
     make_chunk("io/files.py", "read_file", "def read_file(path):\n    return open(path).read()"),
 ]
+
+class RecordingEmbeddings(HashingEmbeddings):
+    """Hashing embeddings that remember how many texts each call was asked to embed."""
+
+    def __init__(self, dim: int = 384):
+        super().__init__(dim)
+        self.batch_sizes: list[int] = []
+
+    def embed_documents(self, texts):
+        self.batch_sizes.append(len(texts))
+        return super().embed_documents(texts)
 
 
 # ---------- embeddings ----------
@@ -190,3 +202,72 @@ def test_non_git_folder_is_always_reindexed(tmp_path):
     data = tmp_path / "data"
     ensure_index(str(folder), data, provider="fake")
     assert "git" in ensure_index(str(folder), data, provider="fake").reindexed_because
+
+    # ---------- incremental sync ----------
+
+def test_sync_skips_unchanged_chunks_and_embeds_only_changes(tmp_path):
+    rec = RecordingEmbeddings()
+    store = CodeStore("demo", rec, tmp_path)
+
+    first = store.sync(CHUNKS)
+    assert (first.total, first.added, first.removed) == (3, 3, 0)
+    assert rec.batch_sizes == [3]
+
+    again = store.sync(CHUNKS)
+    assert (again.added, again.removed, again.unchanged) == (0, 0, 3)
+    assert rec.batch_sizes == [3]                  # nothing was sent to the embedding model
+
+    edited = make_chunk("math/ops.py", "add_numbers", "def add_numbers(a, b):\n    return a + b + 0")
+    changed = store.sync([CHUNKS[0], edited])      # one untouched, one edited, one deleted
+    assert (changed.total, changed.added, changed.removed) == (2, 1, 2)
+    assert rec.batch_sizes == [3, 1]               # only the edited chunk was embedded
+    assert store.search("add numbers")[0].chunk == edited
+
+
+class DiesOnSecondCall(RecordingEmbeddings):
+    def embed_documents(self, texts):
+        if len(self.batch_sizes) == 1:
+            raise ValueError("boom")               # not a rate limit, so it is not retried
+        return super().embed_documents(texts)
+
+
+def test_sync_resumes_after_a_failed_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(vectorstore, "BATCH_SIZE", 2)
+    many = [make_chunk(f"f{i}.py", f"fn{i}", f"def fn{i}():\n    return {i}") for i in range(5)]
+
+    with pytest.raises(ValueError):
+        CodeStore("demo", DiesOnSecondCall(), tmp_path).sync(many)
+    assert CodeStore("demo", HashingEmbeddings(), tmp_path).count() == 2    # first batch was kept
+
+    rec = RecordingEmbeddings()
+    store = CodeStore("demo", rec, tmp_path)
+    result = store.sync(many)
+    assert (result.total, result.added) == (5, 3)
+    assert rec.batch_sizes == [2, 1]               # only the 3 missing chunks, not all 5
+    assert store.count() == 5
+
+
+def test_changing_embedding_model_wipes_old_vectors(tmp_path):
+    small = CodeStore("demo", HashingEmbeddings(dim=16), tmp_path, embedding_id="fake/small")
+    small.sync(CHUNKS)
+    big = CodeStore("demo", HashingEmbeddings(dim=64), tmp_path, embedding_id="fake/big")
+    result = big.sync(CHUNKS)                      # different vector size: must not mix with old ones
+    assert result.added == 3 and big.count() == 3
+    assert big.search("validate token")[0].chunk == CHUNKS[0]
+
+
+@needs_git
+def test_editing_one_file_reembeds_only_that_files_chunks(tmp_path):
+    repo, data = make_repo(tmp_path), tmp_path / "data"
+    (repo / "util.py").write_text("def helper():\n    return 42\n", encoding="utf-8")
+    git(repo, "add", ".")
+    git(repo, "commit", "-m", "add util")
+    run = lambda: ensure_index(str(repo), data, provider="fake")
+
+    first = run()
+    assert first.sync.added == first.sync.total == 2
+
+    (repo / "app.py").write_text("def greet(name):\n    return 'hello ' + name\n", encoding="utf-8")
+    second = run()                                 # uncommitted edit: re-index, but cheaply
+    assert "uncommitted" in second.reindexed_because
+    assert (second.sync.added, second.sync.removed, second.sync.unchanged) == (1, 1, 1)

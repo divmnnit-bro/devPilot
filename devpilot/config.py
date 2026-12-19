@@ -18,6 +18,8 @@ EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "").strip()   # empty = provider'
 
 MAX_FILE_BYTES = int(os.getenv("MAX_FILE_BYTES", "200000"))
 
+
+EMBED_MAX_PER_MINUTE = int(os.getenv("EMBED_MAX_PER_MINUTE") or 0) or None
 # Chat model that answers questions (openai | anthropic | google | ollama | fake)
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()
 LLM_MODEL = os.getenv("LLM_MODEL", "").strip()   # empty = provider's default

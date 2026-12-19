@@ -8,12 +8,22 @@ from . import config, llm
 from .indexer import IndexHandle, ensure_index
 from .ingestion.repo import RepoError
 from .qa.chain import answer_question
+from .retrieval.hybrid import HybridSearch
+from .retrieval.keyword_search import KeywordIndex
+from .retrieval.symbol_index import SymbolIndex
+from .retrieval.vector_search import VectorSearch
 
 
 def _progress(done: int, total: int) -> None:
     print(f"\r  embedding {done}/{total} chunks", end="", file=sys.stderr, flush=True)
     if done == total:
         print(file=sys.stderr)
+
+
+def _how_found(hit) -> str:
+    """'[vector#1 keyword#3]' for fused results, '(score 0.42)' for single-retriever results."""
+    found_by = getattr(hit, "found_by", "")
+    return f"[{found_by}]" if found_by else f"(score {hit.score:.2f})"
 
 
 def _open_index(args: argparse.Namespace, force: bool = False) -> IndexHandle:
@@ -38,6 +48,14 @@ def _open_index(args: argparse.Namespace, force: bool = False) -> IndexHandle:
     return handle
 
 
+def _retriever(handle: IndexHandle, mode: str):
+    if mode == "keyword":
+        return KeywordIndex.from_store(handle.store)
+    if mode == "vector":
+        return VectorSearch(handle.store)
+    return HybridSearch.from_store(handle.store)
+
+
 def cmd_index(args: argparse.Namespace) -> int:
     _open_index(args, force=args.force)
     return 0
@@ -46,7 +64,7 @@ def cmd_index(args: argparse.Namespace) -> int:
 def cmd_ask(args: argparse.Namespace) -> int:
     handle = _open_index(args)
     chat = llm.get_chat_model(args.llm_provider, args.llm_model)
-    ans = answer_question(args.question, handle.store, chat, handle.repo.name,
+    ans = answer_question(args.question, _retriever(handle, args.retrieval), chat, handle.repo.name,
                           handle.repo.commit_sha, k=args.k)
 
     print("\n" + ans.text + "\n")
@@ -57,8 +75,48 @@ def cmd_ask(args: argparse.Namespace) -> int:
     for h in ans.hits:
         cited = " *" if h.chunk.citation() in ans.cited else ""
         sym = f"  {h.chunk.symbol_name}" if h.chunk.symbol_name else ""
-        print(f"  {h.chunk.citation()}{sym}  (score {h.score:.2f}){cited}")
+        print(f"  {h.chunk.citation()}{sym}  {_how_found(h)}{cited}")
     print(f"\nCommit: {ans.commit_sha}   (* = cited in the answer)")
+    return 0
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    """Show raw search results with no LLM, to see what retrieval finds."""
+    handle = _open_index(args)
+    hits = _retriever(handle, args.mode).search(args.query, k=args.k)
+    if not hits:
+        print("\nNo matches.")
+        return 0
+    print()
+    for rank, h in enumerate(hits, 1):
+        sym = f"  {h.chunk.symbol_name}" if h.chunk.symbol_name else ""
+        print(f"{rank:>2}. {h.chunk.citation()}{sym}  {_how_found(h)}")
+    return 0
+
+
+def cmd_symbol(args: argparse.Namespace) -> int:
+    """Where is a function/class defined, and where is it used? (no LLM)"""
+    handle = _open_index(args)
+    index = SymbolIndex.from_store(handle.store)
+
+    defs = index.find_definitions(args.name)
+    print(f"\nDefinitions of {args.name}:")
+    if not defs:
+        print("  none found")
+    for d in defs:
+        note = "" if d.match == "exact" else f"  [{d.match} match]"
+        print(f"  {d.citation}  {d.kind} {d.qualified_name}{note}")
+
+    refs = index.find_references(args.name)
+    print(f"\nReferences ({len(refs)}):")
+    if not refs:
+        print("  none found")
+    for r in refs[:args.limit]:
+        where = f"  in {r.container}" if r.container else ""
+        kind = "call" if r.is_call else "use "
+        print(f"  {r.citation}  {kind}{where}:  {r.text[:90]}")
+    if len(refs) > args.limit:
+        print(f"  ... and {len(refs) - args.limit} more (use --limit)")
     return 0
 
 
@@ -87,7 +145,22 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("-k", type=int, default=config.TOP_K, help="chunks to retrieve")
     sp.add_argument("--llm-provider", default=None, help="openai|anthropic|google|ollama|fake")
     sp.add_argument("--llm-model", default=None)
+    sp.add_argument("--retrieval", choices=["hybrid", "vector", "keyword"], default="hybrid",
+                    help="how to find the code the answer is based on")
     sp.set_defaults(func=cmd_ask)
+
+    sp = sub.add_parser("search", help="show raw search results (no LLM)")
+    common(sp)
+    sp.add_argument("query")
+    sp.add_argument("--mode", choices=["hybrid", "vector", "keyword"], default="hybrid")
+    sp.add_argument("-k", type=int, default=config.TOP_K, help="results to show")
+    sp.set_defaults(func=cmd_search)
+
+    sp = sub.add_parser("symbol", help="find where a function/class is defined and used (no LLM)")
+    common(sp)
+    sp.add_argument("name", help="e.g. ensure_index or Session.refresh")
+    sp.add_argument("--limit", type=int, default=20, help="max references to show")
+    sp.set_defaults(func=cmd_symbol)
 
     sp = sub.add_parser("debug", help="analyze an error (coming in M3)")
     sp.set_defaults(func=cmd_debug)
