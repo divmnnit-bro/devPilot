@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from typing import Optional
+from typing import Optional, get_args
 
 from . import config, llm
 from .indexer import IndexHandle, ensure_index
@@ -12,6 +12,7 @@ from .retrieval.hybrid import HybridSearch
 from .retrieval.keyword_search import KeywordIndex
 from .retrieval.reranker import HeuristicReranker, LLMReranker
 from .retrieval.symbol_index import SymbolIndex
+from .retrieval.tools import CodeToolkit
 from .retrieval.vector_search import VectorSearch
 
 
@@ -136,6 +137,26 @@ def cmd_symbol(args: argparse.Namespace) -> int:
     return 0
 
 
+def _convert(annotation, text: str):
+    """Command-line values are text; turn them into the type the tool expects."""
+    if annotation is int or int in get_args(annotation):
+        return int(text)
+    return text
+
+
+def cmd_tool(args: argparse.Namespace) -> int:
+    """Run one agent tool by hand, to see exactly what an agent would see."""
+    handle = _open_index(args)
+    tool = {t.name: t for t in CodeToolkit.from_store(handle.store).as_tools()}[args.name]
+    fields = tool.args_schema.model_fields
+    if len(args.values) > len(fields):
+        print(f"error: {args.name} takes {len(fields)} value(s): {', '.join(fields)}", file=sys.stderr)
+        return 2
+    inputs = {name: _convert(info.annotation, value) for (name, info), value in zip(fields.items(), args.values)}
+    print("\n" + tool.invoke(inputs))
+    return 0
+
+
 def cmd_debug(args: argparse.Namespace) -> int:
     print("`debug` arrives in Milestone 3.")
     return 1
@@ -183,6 +204,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("name", help="e.g. ensure_index or Session.refresh")
     sp.add_argument("--limit", type=int, default=20, help="max references to show")
     sp.set_defaults(func=cmd_symbol)
+
+    sp = sub.add_parser("tool", help="run one agent tool by hand (no LLM)")
+    common(sp)
+    sp.add_argument("name", choices=["search_code", "find_definition", "find_references", "file_outline", "read_lines"])
+    sp.add_argument("values", nargs="*", help="the tool's inputs in order, e.g. read_lines devpilot/cli.py 10 40")
+    sp.set_defaults(func=cmd_tool)
 
     sp = sub.add_parser("debug", help="analyze an error (coming in M3)")
     sp.set_defaults(func=cmd_debug)
