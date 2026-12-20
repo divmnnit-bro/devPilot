@@ -7,6 +7,7 @@ from typing import Mapping, Optional
 from ..ingestion.models import CodeChunk
 from ..store.vectorstore import CodeStore, SearchHit
 from .keyword_search import STOPWORDS, KeywordIndex
+from .reranker import Reranker
 from .symbol_index import SymbolIndex
 from .vector_search import Retriever, VectorSearch
 
@@ -72,6 +73,8 @@ class HybridSearch:
     - vector: code that means the same thing as the question
     - keyword: code containing the question's exact words, names and error text
     - symbol: definitions of functions/classes the question names (e.g. "how does ensure_index ...")
+
+    An optional reranker then reorders the best candidates (see reranker.py).
     """
 
     def __init__(
@@ -81,10 +84,14 @@ class HybridSearch:
         symbols: SymbolIndex,
         weights: Optional[Mapping[str, float]] = None,
         candidates: int = 30,
+        reranker: Optional[Reranker] = None,
+        rerank_pool: int = 20,    # how many fused results the reranker gets to reorder
     ):
         self.vector, self.keyword, self.symbols = vector, keyword, symbols
         self.weights = {**DEFAULT_WEIGHTS, **(weights or {})}
         self.candidates = candidates
+        self.reranker = reranker
+        self.rerank_pool = rerank_pool
 
     @classmethod
     def from_store(cls, store: CodeStore, **kwargs) -> "HybridSearch":
@@ -120,4 +127,8 @@ class HybridSearch:
             "keyword": [h.chunk for h in self.keyword.search(query, k=n)],
             "symbol": self.symbol_candidates(query),
         }
-        return fuse(rankings, self.weights)[:k]
+        fused = fuse(rankings, self.weights)
+        if self.reranker is None:
+            return fused[:k]
+        # Rerank a wider pool than k, so a good result ranked 9th by fusion can still reach the top k
+        return self.reranker.rerank(query, fused[: max(self.rerank_pool, k)], k)

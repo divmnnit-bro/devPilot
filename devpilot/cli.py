@@ -10,6 +10,7 @@ from .ingestion.repo import RepoError
 from .qa.chain import answer_question
 from .retrieval.hybrid import HybridSearch
 from .retrieval.keyword_search import KeywordIndex
+from .retrieval.reranker import HeuristicReranker, LLMReranker
 from .retrieval.symbol_index import SymbolIndex
 from .retrieval.vector_search import VectorSearch
 
@@ -48,12 +49,23 @@ def _open_index(args: argparse.Namespace, force: bool = False) -> IndexHandle:
     return handle
 
 
-def _retriever(handle: IndexHandle, mode: str):
+def _retriever(handle: IndexHandle, mode: str, args: argparse.Namespace):
     if mode == "keyword":
         return KeywordIndex.from_store(handle.store)
     if mode == "vector":
         return VectorSearch(handle.store)
-    return HybridSearch.from_store(handle.store)
+    reranker = None   # reranking applies to hybrid search only
+    if args.rerank == "heuristic":
+        reranker = HeuristicReranker()
+    elif args.rerank == "llm":
+        reranker = LLMReranker(llm.get_chat_model(args.llm_provider, args.llm_model))
+    return HybridSearch.from_store(handle.store, reranker=reranker)
+
+
+def _warn_if_rerank_failed(retriever) -> None:
+    error = getattr(getattr(retriever, "reranker", None), "last_error", None)
+    if error:
+        print(f"  note: reranking failed, so the search order was kept ({error})", file=sys.stderr)
 
 
 def cmd_index(args: argparse.Namespace) -> int:
@@ -64,8 +76,10 @@ def cmd_index(args: argparse.Namespace) -> int:
 def cmd_ask(args: argparse.Namespace) -> int:
     handle = _open_index(args)
     chat = llm.get_chat_model(args.llm_provider, args.llm_model)
-    ans = answer_question(args.question, _retriever(handle, args.retrieval), chat, handle.repo.name,
+    retriever = _retriever(handle, args.retrieval, args)
+    ans = answer_question(args.question, retriever, chat, handle.repo.name,
                           handle.repo.commit_sha, k=args.k)
+    _warn_if_rerank_failed(retriever)
 
     print("\n" + ans.text + "\n")
     if ans.unverified:
@@ -83,7 +97,9 @@ def cmd_ask(args: argparse.Namespace) -> int:
 def cmd_search(args: argparse.Namespace) -> int:
     """Show raw search results with no LLM, to see what retrieval finds."""
     handle = _open_index(args)
-    hits = _retriever(handle, args.mode).search(args.query, k=args.k)
+    retriever = _retriever(handle, args.mode, args)
+    hits = retriever.search(args.query, k=args.k)
+    _warn_if_rerank_failed(retriever)
     if not hits:
         print("\nNo matches.")
         return 0
@@ -129,6 +145,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="devpilot", description="AI agent for GitHub repositories.")
     sub = p.add_subparsers(dest="command", required=True)
 
+    def retrieval_options(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--rerank", choices=["heuristic", "llm", "none"], default="heuristic",
+                        help="reorder the best results (hybrid only): heuristic is free, llm costs one model call")
+        sp.add_argument("--llm-provider", default=None, help="openai|anthropic|google|ollama|fake")
+        sp.add_argument("--llm-model", default=None)
+
     def common(sp: argparse.ArgumentParser) -> None:
         sp.add_argument("source", help="local folder, GitHub URL, or owner/name")
         sp.add_argument("--embedding-provider", default=None, help="openai|google|ollama|fake")
@@ -143,8 +165,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp)
     sp.add_argument("question")
     sp.add_argument("-k", type=int, default=config.TOP_K, help="chunks to retrieve")
-    sp.add_argument("--llm-provider", default=None, help="openai|anthropic|google|ollama|fake")
-    sp.add_argument("--llm-model", default=None)
+    retrieval_options(sp)
     sp.add_argument("--retrieval", choices=["hybrid", "vector", "keyword"], default="hybrid",
                     help="how to find the code the answer is based on")
     sp.set_defaults(func=cmd_ask)
@@ -153,6 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp)
     sp.add_argument("query")
     sp.add_argument("--mode", choices=["hybrid", "vector", "keyword"], default="hybrid")
+    retrieval_options(sp)
     sp.add_argument("-k", type=int, default=config.TOP_K, help="results to show")
     sp.set_defaults(func=cmd_search)
 
