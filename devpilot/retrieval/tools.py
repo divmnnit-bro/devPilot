@@ -95,6 +95,10 @@ class CodeToolkit:
         for c in chunks:
             self._retrieved[c.chunk_id] = c
 
+    def reset(self) -> None:
+        """Forget what was retrieved. Call it before each new question, so citations are checked per question."""
+        self._retrieved.clear()
+
     def _similar_files(self, path: str) -> list[str]:
         base = path.rsplit("/", 1)[-1]
         found = [f for f in self._by_file if f == base or f.endswith("/" + base)]
