@@ -1,0 +1,3083 @@
+{
+  "repo": "devpilot",
+  "commit": "8644a572002fd8a8db7d174f3dc0e80f4bffd2ea",
+  "chunks": 452,
+  "ks": [
+    1,
+    3,
+    5,
+    8
+  ],
+  "reports": [
+    {
+      "name": "vector",
+      "overall": {
+        "n": 26,
+        "hit": {
+          "1": 0.5769230769230769,
+          "3": 0.8461538461538461,
+          "5": 0.9615384615384616,
+          "8": 0.9615384615384616
+        },
+        "recall": {
+          "1": 0.5576923076923077,
+          "3": 0.8269230769230769,
+          "5": 0.9423076923076923,
+          "8": 0.9423076923076923
+        },
+        "mrr": 0.7320512820512821
+      },
+      "by_category": {
+        "concept": {
+          "n": 18,
+          "hit": {
+            "1": 0.6111111111111112,
+            "3": 0.7777777777777778,
+            "5": 0.9444444444444444,
+            "8": 0.9444444444444444
+          },
+          "recall": {
+            "1": 0.5833333333333334,
+            "3": 0.75,
+            "5": 0.9166666666666666,
+            "8": 0.9166666666666666
+          },
+          "mrr": 0.7240740740740741
+        },
+        "identifier": {
+          "n": 8,
+          "hit": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "recall": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "mrr": 0.75
+        }
+      },
+      "outcomes": [
+        {
+          "id": "stale-index",
+          "question": "How does the program decide whether an existing index is out of date?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py",
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/indexer.py",
+            "devpilot/store/manifest.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "chunking",
+          "question": "How is a source file split into chunks?",
+          "category": "concept",
+          "expected": [
+            "ingestion/chunker.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/chunker.py",
+            "tests/test_retrieval.py",
+            "tests/test_chunker.py"
+          ]
+        },
+        {
+          "id": "rate-limit",
+          "question": "What stops the program from hitting the embedding API rate limit?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 3,
+          "top_files": [
+            "tests/test_evals.py",
+            "tests/test_store.py",
+            "devpilot/store/vectorstore.py",
+            "devpilot/store/embeddings.py"
+          ]
+        },
+        {
+          "id": "skipped-files",
+          "question": "Which files are skipped when reading a repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 4,
+          "top_files": [
+            "tests/test_filters.py",
+            "devpilot/ingestion/filters.py",
+            "devpilot/ingestion/repo.py"
+          ]
+        },
+        {
+          "id": "github-download",
+          "question": "How does the code download a GitHub repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "hello.py",
+            "tests/test_store.py",
+            "devpilot/indexer.py"
+          ]
+        },
+        {
+          "id": "fusion",
+          "question": "How are results from different search methods combined into one ranking?",
+          "category": "concept",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/hybrid.py",
+            "tests/test_hybrid.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "citation-check",
+          "question": "How are the citations in an answer checked to be real?",
+          "category": "concept",
+          "expected": [
+            "qa/citations.py",
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5,
+            "8": 0.5
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/qa/citations.py",
+            "devpilot/qa/chain.py",
+            "tests/test_tools.py",
+            "tests/test_qa.py",
+            "tests/test_graph.py"
+          ]
+        },
+        {
+          "id": "tool-budget",
+          "question": "How does the agent limit how many rounds of tool calls it uses?",
+          "category": "concept",
+          "expected": [
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "tests/test_graph.py",
+            "devpilot/retrieval/tools.py",
+            "tests/test_tools.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "no-reembed",
+          "question": "How does the program avoid embedding chunks that have not changed?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 4,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/store/vectorstore.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "embedding-provider",
+          "question": "How is the embedding provider chosen between OpenAI, Gemini and Ollama?",
+          "category": "concept",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "devpilot/llm.py",
+            "devpilot/config.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "chat-model",
+          "question": "How is the chat model created for the different providers?",
+          "category": "concept",
+          "expected": [
+            "devpilot/llm.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/llm.py",
+            "devpilot/store/embeddings.py",
+            "devpilot/qa/graph.py",
+            "devpilot/qa/chain.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "manifest-contents",
+          "question": "What information is saved about each indexed repository?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/indexer.py",
+            "devpilot/store/manifest.py",
+            "devpilot/ingestion/repo.py",
+            "tests/test_evals.py",
+            "hello.py"
+          ]
+        },
+        {
+          "id": "chunk-id",
+          "question": "How is the unique ID of a chunk computed?",
+          "category": "concept",
+          "expected": [
+            "ingestion/models.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/models.py",
+            "tests/test_models.py",
+            "tests/test_store.py",
+            "tests/test_retrieval.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "bm25",
+          "question": "How does keyword search score and rank the chunks?",
+          "category": "concept",
+          "expected": [
+            "retrieval/keyword_search.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/keyword_search.py",
+            "tests/test_retrieval.py",
+            "tests/test_hybrid.py",
+            "devpilot/retrieval/reranker.py"
+          ]
+        },
+        {
+          "id": "test-penalty",
+          "question": "How does reranking lower the score of test files?",
+          "category": "concept",
+          "expected": [
+            "retrieval/reranker.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 5,
+          "top_files": [
+            "tests/test_reranker.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "env-settings",
+          "question": "Where are the settings read from the environment?",
+          "category": "concept",
+          "expected": [
+            "devpilot/config.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/config.py",
+            "devpilot/store/embeddings.py",
+            "devpilot/llm.py",
+            "devpilot/retrieval/tools.py",
+            "tests/test_tools.py"
+          ]
+        },
+        {
+          "id": "dirty-folder",
+          "question": "How does the code detect that a local folder has uncommitted changes?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "devpilot/store/manifest.py",
+            "tests/test_store.py",
+            "tests/test_pipeline.py"
+          ]
+        },
+        {
+          "id": "retry-delay",
+          "question": "How is the retry delay read out of an API error message?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "tests/test_reranker.py",
+            "tests/test_store.py",
+            "devpilot/retrieval/reranker.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "ensure-index",
+          "question": "What does ensure_index do?",
+          "category": "identifier",
+          "expected": [
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/indexer.py",
+            "devpilot/cli.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "parse-citations",
+          "question": "Where is parse_citations defined?",
+          "category": "identifier",
+          "expected": [
+            "qa/citations.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/qa/citations.py",
+            "tests/test_tools.py",
+            "tests/test_graph.py",
+            "devpilot/qa/chain.py"
+          ]
+        },
+        {
+          "id": "find-definitions",
+          "question": "How does find_definitions work in the symbol index?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/symbol_index.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/symbol_index.py",
+            "tests/test_symbols.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "hashing-embeddings",
+          "question": "What is HashingEmbeddings used for?",
+          "category": "identifier",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/store/embeddings.py",
+            "tests/test_symbols.py",
+            "tests/test_retrieval.py"
+          ]
+        },
+        {
+          "id": "ingest-repo",
+          "question": "How does ingest_repo handle files that fail to parse?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/pipeline.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_pipeline.py",
+            "devpilot/ingestion/pipeline.py",
+            "tests/test_filters.py",
+            "devpilot/ingestion/filters.py"
+          ]
+        },
+        {
+          "id": "rrf-k",
+          "question": "What is RRF_K used for?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/hybrid.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_reranker.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "is-binary",
+          "question": "What does is_binary check?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/filters.py",
+            "tests/test_filters.py",
+            "devpilot/ingestion/chunker.py",
+            "devpilot/retrieval/symbol_index.py",
+            "devpilot/retrieval/reranker.py"
+          ]
+        },
+        {
+          "id": "clone-or-open",
+          "question": "How does clone_or_open treat a local path?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_pipeline.py",
+            "devpilot/ingestion/repo.py",
+            "devpilot/cli.py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keyword",
+      "overall": {
+        "n": 26,
+        "hit": {
+          "1": 0.5769230769230769,
+          "3": 0.7307692307692307,
+          "5": 0.8846153846153846,
+          "8": 0.8846153846153846
+        },
+        "recall": {
+          "1": 0.5769230769230769,
+          "3": 0.7115384615384616,
+          "5": 0.8461538461538461,
+          "8": 0.8461538461538461
+        },
+        "mrr": 0.683974358974359
+      },
+      "by_category": {
+        "concept": {
+          "n": 18,
+          "hit": {
+            "1": 0.3888888888888889,
+            "3": 0.6111111111111112,
+            "5": 0.8333333333333334,
+            "8": 0.8333333333333334
+          },
+          "recall": {
+            "1": 0.3888888888888889,
+            "3": 0.5833333333333334,
+            "5": 0.7777777777777778,
+            "8": 0.7777777777777778
+          },
+          "mrr": 0.5435185185185185
+        },
+        "identifier": {
+          "n": 8,
+          "hit": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "mrr": 1.0
+        }
+      },
+      "outcomes": [
+        {
+          "id": "stale-index",
+          "question": "How does the program decide whether an existing index is out of date?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py",
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5,
+            "8": 0.5
+          },
+          "first_rank": 3,
+          "top_files": [
+            "devpilot/ingestion/filters.py",
+            "tests/test_tools.py",
+            "devpilot/indexer.py",
+            "tests/test_reranker.py",
+            "tests/test_symbols.py"
+          ]
+        },
+        {
+          "id": "chunking",
+          "question": "How is a source file split into chunks?",
+          "category": "concept",
+          "expected": [
+            "ingestion/chunker.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_chunker.py",
+            "devpilot/ingestion/chunker.py",
+            "devpilot/ingestion/repo.py",
+            "tests/test_symbols.py",
+            "tests/test_pipeline.py"
+          ]
+        },
+        {
+          "id": "rate-limit",
+          "question": "What stops the program from hitting the embedding API rate limit?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_reranker.py",
+            "devpilot/store/vectorstore.py",
+            "tests/test_store.py",
+            "devpilot/config.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "skipped-files",
+          "question": "Which files are skipped when reading a repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "devpilot/qa/prompts.py",
+            "tests/test_reranker.py",
+            "devpilot/cli.py",
+            "devpilot/retrieval/tools.py",
+            "devpilot/qa/graph.py"
+          ]
+        },
+        {
+          "id": "github-download",
+          "question": "How does the code download a GitHub repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "requirements.txt",
+            "tests/test_pipeline.py",
+            "README.md"
+          ]
+        },
+        {
+          "id": "fusion",
+          "question": "How are results from different search methods combined into one ranking?",
+          "category": "concept",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/vector_search.py",
+            "tests/test_chunker.py",
+            "devpilot/retrieval/tools.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "citation-check",
+          "question": "How are the citations in an answer checked to be real?",
+          "category": "concept",
+          "expected": [
+            "qa/citations.py",
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.5,
+            "8": 0.5
+          },
+          "first_rank": 4,
+          "top_files": [
+            "devpilot/qa/chain.py",
+            "devpilot/retrieval/tools.py",
+            "devpilot/qa/graph.py",
+            "tests/test_graph.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "tool-budget",
+          "question": "How does the agent limit how many rounds of tool calls it uses?",
+          "category": "concept",
+          "expected": [
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_graph.py",
+            "devpilot/qa/graph.py"
+          ]
+        },
+        {
+          "id": "no-reembed",
+          "question": "How does the program avoid embedding chunks that have not changed?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 5,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/store/manifest.py",
+            "devpilot/config.py",
+            "devpilot/store/vectorstore.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "embedding-provider",
+          "question": "How is the embedding provider chosen between OpenAI, Gemini and Ollama?",
+          "category": "concept",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "devpilot/llm.py",
+            "devpilot/config.py",
+            "tests/test_store.py",
+            "devpilot/store/manifest.py"
+          ]
+        },
+        {
+          "id": "chat-model",
+          "question": "How is the chat model created for the different providers?",
+          "category": "concept",
+          "expected": [
+            "devpilot/llm.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/llm.py",
+            "tests/test_store.py",
+            "devpilot/qa/graph.py",
+            "devpilot/cli.py",
+            "tests/test_qa.py"
+          ]
+        },
+        {
+          "id": "manifest-contents",
+          "question": "What information is saved about each indexed repository?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 4,
+          "top_files": [
+            "tests/test_evals.py",
+            "devpilot/qa/prompts.py",
+            "devpilot/store/embeddings.py",
+            "devpilot/store/manifest.py",
+            "devpilot/ingestion/pipeline.py"
+          ]
+        },
+        {
+          "id": "chunk-id",
+          "question": "How is the unique ID of a chunk computed?",
+          "category": "concept",
+          "expected": [
+            "ingestion/models.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/models.py",
+            "tests/test_models.py",
+            "devpilot/store/vectorstore.py",
+            "tests/test_graph.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "bm25",
+          "question": "How does keyword search score and rank the chunks?",
+          "category": "concept",
+          "expected": [
+            "retrieval/keyword_search.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 4,
+          "top_files": [
+            "devpilot/retrieval/reranker.py",
+            "devpilot/retrieval/hybrid.py",
+            "tests/test_retrieval.py",
+            "devpilot/retrieval/keyword_search.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "test-penalty",
+          "question": "How does reranking lower the score of test files?",
+          "category": "concept",
+          "expected": [
+            "retrieval/reranker.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/reranker.py",
+            "tests/test_evals.py",
+            "tests/test_hybrid.py",
+            "tests/test_retrieval.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "env-settings",
+          "question": "Where are the settings read from the environment?",
+          "category": "concept",
+          "expected": [
+            "devpilot/config.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/tools.py",
+            "tests/test_tools.py",
+            "tests/test_store.py",
+            "tests/test_hybrid.py"
+          ]
+        },
+        {
+          "id": "dirty-folder",
+          "question": "How does the code detect that a local folder has uncommitted changes?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "devpilot/store/manifest.py",
+            "devpilot/cli.py",
+            "tests/test_pipeline.py",
+            "tests/test_filters.py"
+          ]
+        },
+        {
+          "id": "retry-delay",
+          "question": "How is the retry delay read out of an API error message?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "tests/test_tools.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "ensure-index",
+          "question": "What does ensure_index do?",
+          "category": "identifier",
+          "expected": [
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/indexer.py",
+            "tests/test_retrieval.py",
+            "tests/test_store.py",
+            "devpilot/retrieval/keyword_search.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "parse-citations",
+          "question": "Where is parse_citations defined?",
+          "category": "identifier",
+          "expected": [
+            "qa/citations.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/qa/citations.py",
+            "tests/test_graph.py",
+            "tests/test_reranker.py",
+            "tests/test_pipeline.py"
+          ]
+        },
+        {
+          "id": "find-definitions",
+          "question": "How does find_definitions work in the symbol index?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/symbol_index.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/symbol_index.py",
+            "tests/test_symbols.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "hashing-embeddings",
+          "question": "What is HashingEmbeddings used for?",
+          "category": "identifier",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "tests/test_store.py",
+            "tests/test_qa.py",
+            "tests/test_symbols.py",
+            "tests/test_retrieval.py"
+          ]
+        },
+        {
+          "id": "ingest-repo",
+          "question": "How does ingest_repo handle files that fail to parse?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/pipeline.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/pipeline.py",
+            "devpilot/cli.py",
+            "hello.py",
+            "tests/test_pipeline.py",
+            "devpilot/indexer.py"
+          ]
+        },
+        {
+          "id": "rrf-k",
+          "question": "What is RRF_K used for?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/hybrid.py",
+            "devpilot/retrieval/tools.py",
+            "devpilot/ingestion/filters.py",
+            "devpilot/retrieval/symbol_index.py",
+            "devpilot/store/vectorstore.py"
+          ]
+        },
+        {
+          "id": "is-binary",
+          "question": "What does is_binary check?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/filters.py",
+            "tests/test_filters.py",
+            "tests/test_qa.py",
+            "devpilot/qa/citations.py",
+            "tests/test_graph.py"
+          ]
+        },
+        {
+          "id": "clone-or-open",
+          "question": "How does clone_or_open treat a local path?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "hello.py",
+            "devpilot/indexer.py",
+            "devpilot/ingestion/filters.py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hybrid",
+      "overall": {
+        "n": 26,
+        "hit": {
+          "1": 0.5384615384615384,
+          "3": 0.8846153846153846,
+          "5": 0.9615384615384616,
+          "8": 0.9615384615384616
+        },
+        "recall": {
+          "1": 0.5192307692307693,
+          "3": 0.8461538461538461,
+          "5": 0.9423076923076923,
+          "8": 0.9423076923076923
+        },
+        "mrr": 0.716025641025641
+      },
+      "by_category": {
+        "concept": {
+          "n": 18,
+          "hit": {
+            "1": 0.3333333333333333,
+            "3": 0.8333333333333334,
+            "5": 0.9444444444444444,
+            "8": 0.9444444444444444
+          },
+          "recall": {
+            "1": 0.3055555555555556,
+            "3": 0.7777777777777778,
+            "5": 0.9166666666666666,
+            "8": 0.9166666666666666
+          },
+          "mrr": 0.5898148148148148
+        },
+        "identifier": {
+          "n": 8,
+          "hit": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "mrr": 1.0
+        }
+      },
+      "outcomes": [
+        {
+          "id": "stale-index",
+          "question": "How does the program decide whether an existing index is out of date?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py",
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.5,
+            "3": 0.5,
+            "5": 0.5,
+            "8": 0.5
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/indexer.py",
+            "devpilot/cli.py",
+            "devpilot/ingestion/filters.py",
+            "devpilot/store/vectorstore.py",
+            "tests/test_symbols.py"
+          ]
+        },
+        {
+          "id": "chunking",
+          "question": "How is a source file split into chunks?",
+          "category": "concept",
+          "expected": [
+            "ingestion/chunker.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/chunker.py",
+            "tests/test_chunker.py"
+          ]
+        },
+        {
+          "id": "rate-limit",
+          "question": "What stops the program from hitting the embedding API rate limit?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/store/vectorstore.py",
+            "devpilot/config.py",
+            "tests/test_reranker.py",
+            "devpilot/store/embeddings.py"
+          ]
+        },
+        {
+          "id": "skipped-files",
+          "question": "Which files are skipped when reading a repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_filters.py",
+            "devpilot/ingestion/filters.py",
+            "tests/test_evals.py",
+            "devpilot/ingestion/pipeline.py"
+          ]
+        },
+        {
+          "id": "github-download",
+          "question": "How does the code download a GitHub repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "tests/test_store.py"
+          ]
+        },
+        {
+          "id": "fusion",
+          "question": "How are results from different search methods combined into one ranking?",
+          "category": "concept",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/hybrid.py",
+            "tests/test_retrieval.py",
+            "tests/test_reranker.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "citation-check",
+          "question": "How are the citations in an answer checked to be real?",
+          "category": "concept",
+          "expected": [
+            "qa/citations.py",
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 3,
+          "top_files": [
+            "devpilot/qa/chain.py",
+            "devpilot/qa/graph.py",
+            "tests/test_graph.py",
+            "devpilot/qa/citations.py",
+            "tests/test_qa.py"
+          ]
+        },
+        {
+          "id": "tool-budget",
+          "question": "How does the agent limit how many rounds of tool calls it uses?",
+          "category": "concept",
+          "expected": [
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 4,
+          "top_files": [
+            "tests/test_graph.py",
+            "devpilot/qa/graph.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "no-reembed",
+          "question": "How does the program avoid embedding chunks that have not changed?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 3,
+          "top_files": [
+            "tests/test_store.py",
+            "devpilot/store/vectorstore.py",
+            "devpilot/store/manifest.py",
+            "tests/test_models.py",
+            "tests/test_symbols.py"
+          ]
+        },
+        {
+          "id": "embedding-provider",
+          "question": "How is the embedding provider chosen between OpenAI, Gemini and Ollama?",
+          "category": "concept",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "devpilot/llm.py",
+            "devpilot/config.py",
+            "tests/test_store.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "chat-model",
+          "question": "How is the chat model created for the different providers?",
+          "category": "concept",
+          "expected": [
+            "devpilot/llm.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/llm.py",
+            "devpilot/cli.py",
+            "devpilot/qa/chain.py",
+            "tests/test_qa.py",
+            "devpilot/qa/graph.py"
+          ]
+        },
+        {
+          "id": "manifest-contents",
+          "question": "What information is saved about each indexed repository?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_evals.py",
+            "devpilot/store/manifest.py",
+            "devpilot/indexer.py",
+            "hello.py",
+            "tests/test_store.py"
+          ]
+        },
+        {
+          "id": "chunk-id",
+          "question": "How is the unique ID of a chunk computed?",
+          "category": "concept",
+          "expected": [
+            "ingestion/models.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "tests/test_evals.py",
+            "tests/test_graph.py",
+            "tests/test_retrieval.py",
+            "tests/test_qa.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "bm25",
+          "question": "How does keyword search score and rank the chunks?",
+          "category": "concept",
+          "expected": [
+            "retrieval/keyword_search.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/keyword_search.py",
+            "tests/test_retrieval.py",
+            "tests/test_hybrid.py",
+            "devpilot/retrieval/hybrid.py"
+          ]
+        },
+        {
+          "id": "test-penalty",
+          "question": "How does reranking lower the score of test files?",
+          "category": "concept",
+          "expected": [
+            "retrieval/reranker.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_evals.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "env-settings",
+          "question": "Where are the settings read from the environment?",
+          "category": "concept",
+          "expected": [
+            "devpilot/config.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 5,
+          "top_files": [
+            "devpilot/retrieval/tools.py",
+            "tests/test_tools.py",
+            "tests/test_hybrid.py",
+            "devpilot/config.py",
+            "devpilot/store/vectorstore.py"
+          ]
+        },
+        {
+          "id": "dirty-folder",
+          "question": "How does the code detect that a local folder has uncommitted changes?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/store/manifest.py",
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "tests/test_store.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "retry-delay",
+          "question": "How is the retry delay read out of an API error message?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "tests/test_tools.py",
+            "devpilot/retrieval/reranker.py",
+            "devpilot/ingestion/chunker.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "ensure-index",
+          "question": "What does ensure_index do?",
+          "category": "identifier",
+          "expected": [
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/indexer.py",
+            "tests/test_store.py",
+            "devpilot/cli.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "parse-citations",
+          "question": "Where is parse_citations defined?",
+          "category": "identifier",
+          "expected": [
+            "qa/citations.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/qa/citations.py",
+            "tests/test_graph.py",
+            "tests/test_tools.py",
+            "tests/test_qa.py"
+          ]
+        },
+        {
+          "id": "find-definitions",
+          "question": "How does find_definitions work in the symbol index?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/symbol_index.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/symbol_index.py",
+            "tests/test_symbols.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "hashing-embeddings",
+          "question": "What is HashingEmbeddings used for?",
+          "category": "identifier",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "tests/test_store.py",
+            "tests/test_symbols.py",
+            "tests/test_qa.py",
+            "tests/test_retrieval.py"
+          ]
+        },
+        {
+          "id": "ingest-repo",
+          "question": "How does ingest_repo handle files that fail to parse?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/pipeline.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/pipeline.py",
+            "tests/test_pipeline.py",
+            "hello.py",
+            "devpilot/indexer.py"
+          ]
+        },
+        {
+          "id": "rrf-k",
+          "question": "What is RRF_K used for?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/hybrid.py",
+            "devpilot/retrieval/reranker.py",
+            "devpilot/retrieval/tools.py",
+            "tests/test_reranker.py",
+            "devpilot/ingestion/filters.py"
+          ]
+        },
+        {
+          "id": "is-binary",
+          "question": "What does is_binary check?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/filters.py",
+            "tests/test_filters.py",
+            "devpilot/ingestion/chunker.py",
+            "devpilot/retrieval/symbol_index.py",
+            "tests/test_qa.py"
+          ]
+        },
+        {
+          "id": "clone-or-open",
+          "question": "How does clone_or_open treat a local path?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "devpilot/indexer.py",
+            "devpilot/cli.py"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hybrid+rerank",
+      "overall": {
+        "n": 26,
+        "hit": {
+          "1": 0.6923076923076923,
+          "3": 0.9230769230769231,
+          "5": 0.9230769230769231,
+          "8": 0.9230769230769231
+        },
+        "recall": {
+          "1": 0.6923076923076923,
+          "3": 0.8846153846153846,
+          "5": 0.9038461538461539,
+          "8": 0.9230769230769231
+        },
+        "mrr": 0.7948717948717949
+      },
+      "by_category": {
+        "concept": {
+          "n": 18,
+          "hit": {
+            "1": 0.5555555555555556,
+            "3": 0.8888888888888888,
+            "5": 0.8888888888888888,
+            "8": 0.8888888888888888
+          },
+          "recall": {
+            "1": 0.5555555555555556,
+            "3": 0.8333333333333334,
+            "5": 0.8611111111111112,
+            "8": 0.8888888888888888
+          },
+          "mrr": 0.7037037037037037
+        },
+        "identifier": {
+          "n": 8,
+          "hit": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "mrr": 1.0
+        }
+      },
+      "outcomes": [
+        {
+          "id": "stale-index",
+          "question": "How does the program decide whether an existing index is out of date?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py",
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 0.5,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/ingestion/filters.py",
+            "devpilot/indexer.py",
+            "devpilot/cli.py",
+            "devpilot/store/vectorstore.py",
+            "tests/test_symbols.py"
+          ]
+        },
+        {
+          "id": "chunking",
+          "question": "How is a source file split into chunks?",
+          "category": "concept",
+          "expected": [
+            "ingestion/chunker.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/chunker.py",
+            "tests/test_chunker.py"
+          ]
+        },
+        {
+          "id": "rate-limit",
+          "question": "What stops the program from hitting the embedding API rate limit?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "tests/test_store.py",
+            "devpilot/config.py",
+            "devpilot/retrieval/reranker.py"
+          ]
+        },
+        {
+          "id": "skipped-files",
+          "question": "Which files are skipped when reading a repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/ingestion/pipeline.py",
+            "devpilot/ingestion/filters.py",
+            "tests/test_filters.py",
+            "devpilot/ingestion/repo.py",
+            "tests/test_evals.py"
+          ]
+        },
+        {
+          "id": "github-download",
+          "question": "How does the code download a GitHub repository?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "README.md"
+          ]
+        },
+        {
+          "id": "fusion",
+          "question": "How are results from different search methods combined into one ranking?",
+          "category": "concept",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/hybrid.py",
+            "devpilot/retrieval/vector_search.py",
+            "tests/test_retrieval.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "citation-check",
+          "question": "How are the citations in an answer checked to be real?",
+          "category": "concept",
+          "expected": [
+            "qa/citations.py",
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.5,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 3,
+          "top_files": [
+            "devpilot/qa/chain.py",
+            "devpilot/qa/citations.py",
+            "devpilot/qa/graph.py",
+            "tests/test_graph.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "tool-budget",
+          "question": "How does the agent limit how many rounds of tool calls it uses?",
+          "category": "concept",
+          "expected": [
+            "qa/graph.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/qa/graph.py",
+            "tests/test_graph.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "no-reembed",
+          "question": "How does the program avoid embedding chunks that have not changed?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/store/manifest.py",
+            "tests/test_store.py",
+            "devpilot/indexer.py",
+            "tests/test_symbols.py"
+          ]
+        },
+        {
+          "id": "embedding-provider",
+          "question": "How is the embedding provider chosen between OpenAI, Gemini and Ollama?",
+          "category": "concept",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "devpilot/llm.py",
+            "devpilot/config.py",
+            "devpilot/cli.py",
+            "devpilot/indexer.py"
+          ]
+        },
+        {
+          "id": "chat-model",
+          "question": "How is the chat model created for the different providers?",
+          "category": "concept",
+          "expected": [
+            "devpilot/llm.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/llm.py",
+            "devpilot/cli.py",
+            "devpilot/qa/chain.py"
+          ]
+        },
+        {
+          "id": "manifest-contents",
+          "question": "What information is saved about each indexed repository?",
+          "category": "concept",
+          "expected": [
+            "store/manifest.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 3,
+          "top_files": [
+            "tests/test_evals.py",
+            "devpilot/ingestion/pipeline.py",
+            "devpilot/store/manifest.py",
+            "devpilot/indexer.py",
+            "devpilot/cli.py"
+          ]
+        },
+        {
+          "id": "chunk-id",
+          "question": "How is the unique ID of a chunk computed?",
+          "category": "concept",
+          "expected": [
+            "ingestion/models.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "tests/test_evals.py",
+            "tests/test_graph.py",
+            "tests/test_retrieval.py",
+            "tests/test_qa.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "bm25",
+          "question": "How does keyword search score and rank the chunks?",
+          "category": "concept",
+          "expected": [
+            "retrieval/keyword_search.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/keyword_search.py",
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_retrieval.py",
+            "devpilot/retrieval/hybrid.py"
+          ]
+        },
+        {
+          "id": "test-penalty",
+          "question": "How does reranking lower the score of test files?",
+          "category": "concept",
+          "expected": [
+            "retrieval/reranker.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 2,
+          "top_files": [
+            "tests/test_evals.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_reranker.py"
+          ]
+        },
+        {
+          "id": "env-settings",
+          "question": "Where are the settings read from the environment?",
+          "category": "concept",
+          "expected": [
+            "devpilot/config.py"
+          ],
+          "hit": {
+            "1": false,
+            "3": false,
+            "5": false,
+            "8": false
+          },
+          "recall": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "8": 0.0
+          },
+          "first_rank": null,
+          "top_files": [
+            "devpilot/retrieval/tools.py",
+            "tests/test_tools.py",
+            "tests/test_hybrid.py",
+            "devpilot/store/vectorstore.py"
+          ]
+        },
+        {
+          "id": "dirty-folder",
+          "question": "How does the code detect that a local folder has uncommitted changes?",
+          "category": "concept",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "devpilot/store/manifest.py",
+            "devpilot/cli.py",
+            "tests/test_pipeline.py",
+            "devpilot/ingestion/pipeline.py"
+          ]
+        },
+        {
+          "id": "retry-delay",
+          "question": "How is the retry delay read out of an API error message?",
+          "category": "concept",
+          "expected": [
+            "store/vectorstore.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/vectorstore.py",
+            "devpilot/retrieval/reranker.py",
+            "tests/test_tools.py",
+            "devpilot/retrieval/tools.py"
+          ]
+        },
+        {
+          "id": "ensure-index",
+          "question": "What does ensure_index do?",
+          "category": "identifier",
+          "expected": [
+            "devpilot/indexer.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/indexer.py",
+            "devpilot/cli.py",
+            "tests/test_store.py",
+            "tests/test_evals.py",
+            "tests/test_graph.py"
+          ]
+        },
+        {
+          "id": "parse-citations",
+          "question": "Where is parse_citations defined?",
+          "category": "identifier",
+          "expected": [
+            "qa/citations.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/qa/citations.py",
+            "tests/test_graph.py",
+            "devpilot/qa/chain.py"
+          ]
+        },
+        {
+          "id": "find-definitions",
+          "question": "How does find_definitions work in the symbol index?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/symbol_index.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/symbol_index.py",
+            "devpilot/cli.py",
+            "tests/test_symbols.py"
+          ]
+        },
+        {
+          "id": "hashing-embeddings",
+          "question": "What is HashingEmbeddings used for?",
+          "category": "identifier",
+          "expected": [
+            "store/embeddings.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/store/embeddings.py",
+            "tests/test_store.py",
+            "tests/test_qa.py"
+          ]
+        },
+        {
+          "id": "ingest-repo",
+          "question": "How does ingest_repo handle files that fail to parse?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/pipeline.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/pipeline.py",
+            "devpilot/indexer.py",
+            "devpilot/ingestion/repo.py",
+            "hello.py",
+            "tests/test_pipeline.py"
+          ]
+        },
+        {
+          "id": "rrf-k",
+          "question": "What is RRF_K used for?",
+          "category": "identifier",
+          "expected": [
+            "retrieval/hybrid.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/retrieval/hybrid.py",
+            "devpilot/retrieval/tools.py",
+            "devpilot/ingestion/filters.py",
+            "devpilot/retrieval/symbol_index.py",
+            "devpilot/store/vectorstore.py"
+          ]
+        },
+        {
+          "id": "is-binary",
+          "question": "What does is_binary check?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/filters.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/filters.py",
+            "tests/test_filters.py",
+            "devpilot/qa/citations.py",
+            "devpilot/ingestion/models.py",
+            "devpilot/qa/graph.py"
+          ]
+        },
+        {
+          "id": "clone-or-open",
+          "question": "How does clone_or_open treat a local path?",
+          "category": "identifier",
+          "expected": [
+            "ingestion/repo.py"
+          ],
+          "hit": {
+            "1": true,
+            "3": true,
+            "5": true,
+            "8": true
+          },
+          "recall": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "8": 1.0
+          },
+          "first_rank": 1,
+          "top_files": [
+            "devpilot/ingestion/repo.py",
+            "tests/test_pipeline.py",
+            "devpilot/indexer.py",
+            "devpilot/store/manifest.py"
+          ]
+        }
+      ]
+    }
+  ]
+}

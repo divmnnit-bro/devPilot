@@ -1,1 +1,29 @@
-[]
+[
+  {"id": "stale-index", "category": "concept", "question": "How does the program decide whether an existing index is out of date?", "expected": ["store/manifest.py", "devpilot/indexer.py"]},
+  {"id": "chunking", "category": "concept", "question": "How is a source file split into chunks?", "expected": ["ingestion/chunker.py"]},
+  {"id": "rate-limit", "category": "concept", "question": "What stops the program from hitting the embedding API rate limit?", "expected": ["store/vectorstore.py"]},
+  {"id": "skipped-files", "category": "concept", "question": "Which files are skipped when reading a repository?", "expected": ["ingestion/filters.py"]},
+  {"id": "github-download", "category": "concept", "question": "How does the code download a GitHub repository?", "expected": ["ingestion/repo.py"]},
+  {"id": "fusion", "category": "concept", "question": "How are results from different search methods combined into one ranking?", "expected": ["retrieval/hybrid.py"]},
+  {"id": "citation-check", "category": "concept", "question": "How are the citations in an answer checked to be real?", "expected": ["qa/citations.py", "qa/graph.py"]},
+  {"id": "tool-budget", "category": "concept", "question": "How does the agent limit how many rounds of tool calls it uses?", "expected": ["qa/graph.py"]},
+  {"id": "no-reembed", "category": "concept", "question": "How does the program avoid embedding chunks that have not changed?", "expected": ["store/vectorstore.py"]},
+  {"id": "embedding-provider", "category": "concept", "question": "How is the embedding provider chosen between OpenAI, Gemini and Ollama?", "expected": ["store/embeddings.py"]},
+  {"id": "chat-model", "category": "concept", "question": "How is the chat model created for the different providers?", "expected": ["devpilot/llm.py"]},
+  {"id": "manifest-contents", "category": "concept", "question": "What information is saved about each indexed repository?", "expected": ["store/manifest.py"]},
+  {"id": "chunk-id", "category": "concept", "question": "How is the unique ID of a chunk computed?", "expected": ["ingestion/models.py"]},
+  {"id": "bm25", "category": "concept", "question": "How does keyword search score and rank the chunks?", "expected": ["retrieval/keyword_search.py"]},
+  {"id": "test-penalty", "category": "concept", "question": "How does reranking lower the score of test files?", "expected": ["retrieval/reranker.py"]},
+  {"id": "env-settings", "category": "concept", "question": "Where are the settings read from the environment?", "expected": ["devpilot/config.py"]},
+  {"id": "dirty-folder", "category": "concept", "question": "How does the code detect that a local folder has uncommitted changes?", "expected": ["ingestion/repo.py"]},
+  {"id": "retry-delay", "category": "concept", "question": "How is the retry delay read out of an API error message?", "expected": ["store/vectorstore.py"]},
+
+  {"id": "ensure-index", "category": "identifier", "question": "What does ensure_index do?", "expected": ["devpilot/indexer.py"]},
+  {"id": "parse-citations", "category": "identifier", "question": "Where is parse_citations defined?", "expected": ["qa/citations.py"]},
+  {"id": "find-definitions", "category": "identifier", "question": "How does find_definitions work in the symbol index?", "expected": ["retrieval/symbol_index.py"]},
+  {"id": "hashing-embeddings", "category": "identifier", "question": "What is HashingEmbeddings used for?", "expected": ["store/embeddings.py"]},
+  {"id": "ingest-repo", "category": "identifier", "question": "How does ingest_repo handle files that fail to parse?", "expected": ["ingestion/pipeline.py"]},
+  {"id": "rrf-k", "category": "identifier", "question": "What is RRF_K used for?", "expected": ["retrieval/hybrid.py"]},
+  {"id": "is-binary", "category": "identifier", "question": "What does is_binary check?", "expected": ["ingestion/filters.py"]},
+  {"id": "clone-or-open", "category": "identifier", "question": "How does clone_or_open treat a local path?", "expected": ["ingestion/repo.py"]}
+]
